@@ -15,12 +15,14 @@ from matplotlib.patches import Rectangle
 
 import config as C
 
-BG, TURF, LINE = "#0e1611", "#16241b", "#3a5444"
-INK, INK2, GOLD = "#f4f4f0", "#a9b8ae", "#ff9f1c"
+# Light, muted palette: off-white page, dark text, one warm and one cool color.
+BG, TURF, LINE = "#fafaf7", "#f1f1ec", "#d6d6cf"
+INK, INK2 = "#1a1a1a", "#5f5f5a"
+GO, KICK, MID, TRACK = "#c0623a", "#4a7bb0", "#d9d8d2", "#e8e7e1"
 plt.rcParams["font.family"] = ["Inter", "DejaVu Sans"]
 
 # Diverging scale: blue = kick, neutral grey at even, orange = go.
-CMAP = LinearSegmentedColormap.from_list("kick_go", ["#2f7fd1", "#5a6b62", "#ff8a1c"])
+CMAP = LinearSegmentedColormap.from_list("kick_go", [KICK, MID, GO])
 
 YTG_BINS = [(1, 1, "1"), (2, 2, "2"), (3, 3, "3"), (4, 5, "4-5"), (6, 7, "6-7"), (8, 10, "8-10")]
 MIN_PLAYS = 6
@@ -49,14 +51,17 @@ def draw_field(ax, g, zone):
         x, y = r["xbin"], r["ybin"]
         ax.add_patch(Rectangle((x + 0.06, y + 0.06), 0.88, 0.88, color=CMAP(norm(np.clip(r["edge"], -0.03, 0.03))),
                                lw=0, zorder=2))
+        # Dark numbers on pale cells, white numbers on strong ones.
+        strong = abs(r["edge"]) >= 0.015
         ax.text(x + 0.5, y + 0.5, f"{100 * r['go_rate']:.0f}", ha="center", va="center",
-                fontsize=8.5, color=INK, fontweight="bold", zorder=3)
+                fontsize=8.5, color="white" if strong else INK, fontweight="bold", zorder=3)
     # Yard lines every 10 yards, labelled like a real field.
     for xb, label in [(0, "20"), (2, "30"), (4, "40"), (6, "50"), (8, "40"), (10, "30"), (12, "20"), (14, "10")]:
         ax.axvline(xb, color=LINE, lw=1, zorder=1)
         ax.text(xb, -0.55, label, ha="center", va="center", fontsize=9, color=INK2)
     ax.axvline(16, color=INK, lw=2, zorder=1)
-    ax.text(16, -0.55, "GOAL", ha="center", va="center", fontsize=8, color=INK2)
+    ax.text(16, -0.55, "GOAL", ha="center", va="center", fontsize=8, color=INK2,
+            bbox=dict(facecolor=TURF, edgecolor="none", pad=1.5), zorder=5)
     ax.text(3, -1.25, "◀ own territory", ha="center", fontsize=8, color=INK2)
     ax.text(12, -1.25, "opponent territory ▶", ha="center", fontsize=8, color=INK2)
     ax.set_yticks([i + 0.5 for i in range(len(YTG_BINS))], [b[2] for b in YTG_BINS], fontsize=9, color=INK2)
@@ -80,8 +85,8 @@ def draw_coaches(ax, t, which):
     t = t.sort_values("go_rate_clear_go", ascending=(which != "most"))
     ax.set_facecolor(BG)
     for i, r in enumerate(t.itertuples()):
-        c = "#ff8a1c" if which == "most" else "#2f7fd1"
-        ax.barh(i, 1, color="#26332b", height=0.38, zorder=1)
+        c = GO if which == "most" else KICK
+        ax.barh(i, 1, color=TRACK, height=0.38, zorder=1)
         ax.barh(i, r.go_rate_clear_go, color=c, height=0.38, zorder=2)
         ax.text(0, i - 0.42, f"{r.coach}  ·  {r.team}", fontsize=8.5, color=INK, va="center")
         ax.text(1, i - 0.42, f"{r.went} of {r.clear_go_calls}  ({100 * r.go_rate_clear_go:.0f}%)",
@@ -110,10 +115,10 @@ def main():
     fig.text(0.06, 0.925, f"2026 regular season through Week {int(d['week'].max())}", fontsize=10.5, color=INK2)
 
     # Hero numbers: two columns, number on top, words underneath
-    fig.text(0.06, 0.845, f"{safe_wins:.0f} wins", fontsize=40, color=GOLD, fontweight="bold")
+    fig.text(0.06, 0.845, f"{safe_wins:.0f} wins", fontsize=40, color=INK, fontweight="bold")
     fig.text(0.06, 0.825, "given away by punting or kicking\nwhen the math said go for it", fontsize=10,
              color=INK, va="top")
-    fig.text(0.54, 0.845, f"{100 * rate26:.0f}%", fontsize=40, color=GOLD, fontweight="bold")
+    fig.text(0.54, 0.845, f"{100 * rate26:.0f}%", fontsize=40, color=INK, fontweight="bold")
     fig.text(0.54, 0.825, f"of clear go calls where coaches went\nfor it, down from {100 * prev_wk:.0f}% at this point in 2025",
              fontsize=10, color=INK, va="top")
 
@@ -126,15 +131,15 @@ def main():
     fig.text(0.06, 0.725, "Color = what my model says.  Number = % of the time 2026 coaches went for it.",
              fontsize=8.5, color=INK2)
     # Legend chips
-    for x, col, lab in [(0.62, "#ff8a1c", "go for it"), (0.76, "#5a6b62", "toss-up"), (0.885, "#2f7fd1", "kick")]:
+    for x, col, lab in [(0.62, GO, "go for it"), (0.76, MID, "toss-up"), (0.885, KICK, "kick")]:
         fig.patches.append(Rectangle((x, 0.747), 0.018, 0.014, color=col, transform=fig.transFigure, figure=fig))
         fig.text(x + 0.024, 0.748, lab, fontsize=8.5, color=INK2)
 
     fig.text(0.06, 0.322, "When the call was clearly go", fontsize=13, color=INK, fontweight="bold")
     fig.text(0.06, 0.302, "Share of clear go-for-it calls where the coach went for it (12+ such calls)",
              fontsize=8.5, color=INK2)
-    fig.text(0.06, 0.283, "WENT FOR IT MOST", fontsize=8.5, color=GOLD, fontweight="bold")
-    fig.text(0.54, 0.283, "WENT FOR IT LEAST", fontsize=8.5, color="#7fb2e8", fontweight="bold")
+    fig.text(0.06, 0.283, "WENT FOR IT MOST", fontsize=8.5, color=INK2, fontweight="bold")
+    fig.text(0.54, 0.283, "WENT FOR IT LEAST", fontsize=8.5, color=INK2, fontweight="bold")
     draw_coaches(fig.add_axes([0.06, 0.075, 0.40, 0.20]), t, "most")
     draw_coaches(fig.add_axes([0.54, 0.075, 0.40, 0.20]), t, "least")
 
