@@ -1,0 +1,10 @@
+"check","value"
+"wp_auc_2026",0.851997659919539
+"wp_brier_2026",0.157580593968637
+"wp_corr_with_nflfastR_vegas_wp",0.992499773081286
+"nflfastR_vegas_wp_brier_2026",0.15465802966737
+"fourth_down_attempts_2026",585
+"conversion_rate_actual_2026",0.54017094017094
+"conversion_rate_predicted_2026",0.538475671099872
+"fg_rate_actual_2026",0.853348729792148
+"fg_rate_predicted_2026",0.82816763797688

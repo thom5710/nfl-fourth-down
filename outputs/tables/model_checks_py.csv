@@ -1,0 +1,15 @@
+check,value
+wp_auc_2026,0.8515539441097103
+wp_brier_2026,0.15766542806919526
+wp_logloss_2026,0.47408671584789164
+wp_corr_with_nflfastR_vegas_wp,0.9928141411828624
+nflfastR_vegas_wp_brier_2026,0.15465802966737016
+late_close_plays_2026,2285.0
+late_close_wp_brier_2026,0.1677534881241384
+late_close_nflfastR_brier_2026,0.16165695827392126
+late_close_mean_abs_gap_vs_nflfastR,0.04106131273340493
+fourth_down_attempts_2026,585.0
+conversion_rate_actual_2026,0.5401709401709401
+conversion_rate_predicted_2026,0.5384756710999798
+fg_rate_actual_2026,0.8533487297921478
+fg_rate_predicted_2026,0.8281676379853353

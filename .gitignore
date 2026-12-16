@@ -1,0 +1,6 @@
+data/
+__pycache__/
+*.pyc
+.Rhistory
+.DS_Store
+outputs/intermediate/
