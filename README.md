@@ -1,5 +1,7 @@
 # Fourth-down courage: which NFL coaches punt away wins?
 
+![Headline graphic](outputs/figures/headline_card.png)
+
 ## 1. The question
 
 Every broadcast argues about fourth downs. I wanted a number: on the calls where the math clearly says one thing, how often does each coach follow it, and how much win probability does he give away when he doesn't? I also wanted to know whether the league is still getting more aggressive in 2026.
@@ -45,7 +47,7 @@ Then I make two definitions:
 
 ## 4. Three key findings
 
-1. **The league pulled back in 2026.** On clear go-for-it calls, coaches went for it 27% of the time in 2018 and 41% in 2025, both measured through Week 14. That share fell to 35% in 2026, the biggest one-year drop in the series.
+1. **The league pulled back in 2026.** On clear go-for-it calls, coaches went for it 27% of the time in 2018 and 41% in 2025, both measured through Week 14. That share fell to 35% in 2026, the biggest one-year drop in the series. The pullback shows most clearly on 4th-and-2 or 3 between a team's own 25 and midfield. My model favored going in 92% of those 146 plays, and coaches went for it in 9% of them.
 2. **Most of the damage comes from playing it safe.** Coaches have given away about 21 expected wins on clear calls in 2026, and 92% of that comes from punting or kicking when the model said go. Bad go-for-it attempts barely register.
 3. **The coaches who give away the most are clear outliers.** Dan Quinn (WAS) went for it on 6 of 31 clear go calls and gave away 9.5 points of win probability per game. That comes to about 1.2 expected wins in 13 games. Kevin O'Connell (MIN) and DeMeco Ryans (HOU) are next. Joe Brady (BUF), Nick Sirianni (PHI) and Dan Campbell (DET) give away the least. Campbell went on 10 of 16 clear calls. Sirianni ranks high because Philadelphia rarely ends up in those spots (9 clear calls), not because he always goes for it.
 
@@ -71,6 +73,7 @@ Or one step at a time from the repo root:
 python3 python/pull_data.py      # add --force to re-download everything
 python3 python/run_models.py     # train on 2014-2025, score 2018-2026 fourth downs
 python3 python/rank.py           # coach ranking, league trend, charts
+python3 python/headline_card.py  # the shareable graphic at the top of this page
 Rscript r/run_models.R           # same thing in R
 Rscript r/rank.R
 python3 python/compare.py        # Python vs R, play by play
