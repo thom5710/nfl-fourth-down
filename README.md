@@ -20,7 +20,7 @@ The raw files are not in the repo. `python/pull_data.py` downloads them, and so 
 
 ## 3. Approach
 
-I built the decision model myself instead of borrowing a published one, so I could explain every piece of it. Each fourth down gets three numbers, one per option, and each number is the offense's win probability (WP) if it picks that option:
+I built the decision model myself so I could explain every piece of it. Each fourth down gets three numbers, one per option, and each number is the offense's win probability (WP) if it picks that option:
 
 - **Go for it:** P(convert) × WP after a conversion + P(fail) × WP after a turnover on downs
 - **Punt:** WP once the opponent takes over at the average spot after a punt from that yard line
@@ -49,7 +49,7 @@ Then I make two definitions:
 
 1. **The league pulled back in 2026.** On clear go-for-it calls, coaches went for it 27% of the time in 2018 and 41% in 2025, both measured through Week 14. That share fell to 35% in 2026, the biggest one-year drop in the series. The pullback shows most clearly on 4th-and-2 or 3 between a team's own 25 and midfield. My model favored going in 92% of those 146 plays, and coaches went for it in 9% of them.
 2. **Most of the damage comes from playing it safe.** Coaches have given away about 21 expected wins on clear calls in 2026, and 92% of that comes from punting or kicking when the model said go. Bad go-for-it attempts barely register.
-3. **The coaches who give away the most are clear outliers.** Dan Quinn (WAS) went for it on 6 of 31 clear go calls and gave away 9.5 points of win probability per game. That comes to about 1.2 expected wins in 13 games. Kevin O'Connell (MIN) and DeMeco Ryans (HOU) are next. Joe Brady (BUF), Nick Sirianni (PHI) and Dan Campbell (DET) give away the least. Campbell went on 10 of 16 clear calls. Sirianni ranks high because Philadelphia rarely ends up in those spots (9 clear calls), not because he always goes for it.
+3. **The coaches who give away the most are clear outliers.** Dan Quinn (WAS) went for it on 6 of 31 clear go calls and gave away 9.5 points of win probability per game. That comes to about 1.2 expected wins in 13 games. Kevin O'Connell (MIN) and DeMeco Ryans (HOU) are next. Joe Brady (BUF), Nick Sirianni (PHI) and Dan Campbell (DET) give away the least. Campbell went on 10 of 16 clear calls. Sirianni ranks high mostly because Philadelphia rarely ends up in those spots (9 clear calls).
 
 ## 5. Charts
 
@@ -83,8 +83,8 @@ To refresh after a new week, rerun `./run_all.sh`. The current season is always 
 
 ## 7. Limitations and what I'd do next
 
-- **Single plays are noisy, and season totals are not.** My WP model is a little less accurate than nflfastR's, especially in one-score games in the last 8 minutes, where it sits about 4 points away from nflfastR on average (Brier 0.168 vs 0.162). I'd trust the rankings and the trend more than any one play in `costliest_calls_2026.csv`.
+- **Single plays are noisy.** My WP model is a little less accurate than nflfastR's, especially in one-score games in the last 8 minutes, where it sits about 4 points away from nflfastR on average (Brier 0.168 vs 0.162). I'd trust the rankings and the trend more than any one play in `costliest_calls_2026.csv`.
 - **Picking the best of three noisy estimates overstates the loss a little.** That's why the ranking only counts clear calls with an edge of 2 points or more.
-- **Coaches have 9 to 38 clear calls each.** A couple of decisions can move a coach several places, so neighbors in the ranking are not really different.
+- **Coaches have 9 to 38 clear calls each.** A couple of decisions can move a coach several places, so coaches next to each other in the ranking are close to tied.
 - **Some simplifications.** Each option takes a fixed number of seconds off the clock. A conversion always gains the average yardage. A touchdown is worth 7. Punt return touchdowns and muffs are left out of the punt table. Fake punts and fake field goals count as going for it.
 - **Next steps:** check my recommendations against Ben Baldwin's nfl4th model, add bootstrap intervals to each coach's number, include the playoffs, and add Weeks 15–18 once they're played.
